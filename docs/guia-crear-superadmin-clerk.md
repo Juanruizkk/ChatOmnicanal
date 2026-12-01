@@ -29,11 +29,13 @@ Cómo crear un usuario de plataforma (superadmin) que solo accede al panel de ad
 
 ---
 
-## Paso 3 — Configurar el JWT Template *(solo se hace una vez)*
+## Paso 3 — Agregar el claim al session token *(solo se hace una vez)*
 
-1. Menú lateral → **JWT Templates**
-2. Abrir el template existente (o crear uno nuevo)
-3. En el campo **Claims**, agregar:
+> ⚠️ **No** usar *JWT Templates*: el frontend pide el token con `getToken()` sin template,
+> así que Clerk manda el **session token por defecto**. El claim tiene que ir ahí.
+
+1. Menú lateral → **Sessions** → **Customize session token**
+2. En el editor de claims, agregar:
 
 ```json
 {
@@ -41,7 +43,7 @@ Cómo crear un usuario de plataforma (superadmin) que solo accede al panel de ad
 }
 ```
 
-4. Guardar el template
+3. Guardar
 
 > Este claim es lo que valida la policy `"SuperAdmin"` en el backend .NET:
 > `policy.RequireClaim("superadmin_role", "superadmin")`
