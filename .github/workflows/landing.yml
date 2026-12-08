@@ -1,0 +1,39 @@
+# Compila la landing (apps/landing) cuando cambia algo de ella.
+# El build también avisa si quedan datos de ejemplo sin completar en site.config.ts.
+name: Landing
+
+on:
+  push:
+    branches: [main]
+    paths: ["apps/landing/**", ".github/workflows/landing.yml"]
+  pull_request:
+    paths: ["apps/landing/**", ".github/workflows/landing.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: landing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/landing
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/landing/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
