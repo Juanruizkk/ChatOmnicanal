@@ -1,0 +1,143 @@
+/*
+  Página 404 de PentaBot. Este archivo es IDÉNTICO en la landing
+  (components/not-found/not-found.css) y en el panel (src/pages/not-found.css):
+  si cambiás uno, copialo al otro.
+*/
+.nf {
+  --nf-tinta: #1b2a47;
+  --nf-suave: #56637d;
+  --nf-linea: #dce4ee;
+  --nf-azul: #1066c4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(2.5rem, 7vh, 5rem) 1.25rem;
+  color: var(--nf-tinta);
+  background-color: #f4f8fc;
+  background-image: radial-gradient(rgba(27, 42, 71, 0.09) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* 4 · isotipo · 4: el pentágono de la marca hace de cero */
+.nf-codigo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1.5vw, 0.75rem);
+  font-size: clamp(6.5rem, 24vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.nf-codigo img {
+  width: 0.86em;
+  height: 0.86em;
+  object-fit: contain;
+}
+
+.nf .nf-titulo {
+  margin: 1.5rem 0 0;
+  font-family: inherit;
+  font-size: clamp(1.5rem, 4.5vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* El chat: lo que pidió la persona y lo que contesta el bot */
+.nf-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 30rem;
+  margin-top: 2rem;
+}
+.nf-burbuja {
+  max-width: 86%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 1.125rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.nf-burbuja--persona {
+  align-self: flex-end;
+  color: #fff;
+  background: var(--nf-tinta);
+  border-bottom-right-radius: 0.3rem;
+}
+.nf-burbuja--bot {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--nf-linea);
+  border-bottom-left-radius: 0.3rem;
+}
+
+/* Respuestas rápidas, como los botones de un chat */
+.nf-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.nf-accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--nf-azul);
+  text-decoration: none;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--nf-azul);
+  border-radius: 9999px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.nf-accion:hover {
+  background: #e6f0fb;
+}
+.nf-accion--principal {
+  color: #fff;
+  background: var(--nf-azul);
+}
+.nf-accion--principal:hover {
+  background: #0c529e;
+}
+.nf-accion:focus-visible {
+  outline: 2px solid var(--nf-azul);
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+/* La charla llega en orden: pregunta, respuesta, opciones */
+@media (prefers-reduced-motion: no-preference) {
+  .nf-burbuja,
+  .nf-acciones {
+    animation: nf-entra 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .nf-burbuja--bot {
+    animation-delay: 260ms;
+  }
+  .nf-acciones {
+    animation-delay: 460ms;
+  }
+}
+@keyframes nf-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
