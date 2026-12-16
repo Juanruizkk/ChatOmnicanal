@@ -221,7 +221,7 @@ Antes de programar las pantallas se muestran maquetas en imágenes para elegir, 
 
 ## 6. Pruebas y medición
 
-- **Plantillas**: cada una arma bien el formulario, el nombre del producto y el texto para el bot. Los autos pasados al formato nuevo dan el mismo texto que antes.
+- **Plantillas**: cada una arma bien el formulario, el nombre del producto y el texto para el bot. Los autos pasados al formato nuevo dan un texto con la misma información que antes (la redacción cambia, porque ahora se arma igual para todos los rubros).
 - **Buscador**: los casos de autos de hoy, más casos de inmuebles ("2 ambientes en alquiler hasta 600 mil", "casa con cochera en Villa Belgrano", "que acepte mascotas").
 - **Fotos**: que se achiquen, se giren bien y pierdan la ubicación GPS; que se respete el límite de 10; que un negocio no pueda ver la lista, subir ni borrar fotos de otro.
 - **Bot**: cuándo manda fotos con cada opción, qué hace si no hay, y que nunca diga que es una persona.
