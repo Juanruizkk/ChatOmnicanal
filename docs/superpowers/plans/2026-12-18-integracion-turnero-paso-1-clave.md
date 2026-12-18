@@ -746,7 +746,7 @@ public class IntegracionController : ControllerBase
 - [ ] **Step 6: Correr y ver que pasan**
 
 Run: `dotnet test tests/TurneroApp.IntegrationTests --filter "FullyQualifiedName~ClaveIntegracionHttpTests"`
-Expected: PASS (13 pruebas: 4 de gestión, 1 de conexión, 3 de 401, 1 de clave anterior, 1 de revocar, 3 de direcciones del personal y 1 de último uso)
+Expected: PASS (14 pruebas: 4 de gestión, 1 de conexión, 3 de 401, 1 de clave anterior, 1 de revocar, 3 de direcciones del personal y 1 de último uso)
 
 - [ ] **Step 7: Correr todas las pruebas**
 
