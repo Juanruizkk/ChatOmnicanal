@@ -53,6 +53,7 @@ Exigen el encabezado `X-Api-Key` con una clave activa. Sin clave, con una revoca
 
 | Dirección | Qué devuelve o hace |
 |---|---|
+| `GET /conexion` | Id, nombre y slug de la sucursal de la clave. Es lo que usa PentaBot para conectar y para "Probar conexión". |
 | `GET /negocio` | Nombre, zona horaria, moneda, horarios, `PermiteCancelacionCliente`, `HorasMinimasCancelacion`, `ModoConfirmacionTurnos`, anticipación mínima y días máximos de reserva. |
 | `GET /servicios` | Servicios activos: id, nombre, duración, precio, días en que se presta y profesionales que lo hacen. |
 | `GET /horarios?servicioId&desde&dias&profesionalId?` | Horarios libres de varios días, agrupados por día. Por cada horario, **todos** los profesionales libres, con id y nombre. Respeta anticipación mínima, días máximos, buffer, días del servicio y días y servicios de cada profesional. `dias` tiene un tope (por ejemplo 14). |
@@ -72,7 +73,7 @@ Las direcciones públicas de la web de reservas (`/api/publico/...`) no cambian.
 
 En Configuración → Integraciones, una tarjeta "Turnero" con tres estados:
 
-- **Desconectado:** un campo para pegar la clave y el botón "Conectar". PentaBot llama a `GET /negocio`; si anda, guarda la conexión y muestra "Conectado a *{nombre}*".
+- **Desconectado:** un campo para pegar la clave y el botón "Conectar". PentaBot llama a `GET /conexion`; si anda, guarda la conexión y muestra "Conectado a *{nombre}*".
 - **Conectado:** el nombre de la sucursal, la fecha de conexión, y los botones "Probar conexión" y "Desconectar".
 - **Con error** (401 del turnero): un aviso en rojo, "La clave dejó de funcionar; generá una nueva en el turnero", con el campo para pegar otra.
 
