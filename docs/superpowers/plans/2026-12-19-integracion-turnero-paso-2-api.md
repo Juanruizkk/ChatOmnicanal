@@ -19,7 +19,7 @@
 
 **Tech Stack:** .NET 8, EF Core 8 + Npgsql, xUnit + FluentAssertions, Testcontainers.
 
-**Dónde:** worktree `C:\JUAN RUIZ\Trabajos\integracion-turnero\turnero-backend`, rama `integracion-pentabot`. Los comandos de `dotnet` llevan `-nodeReuse:false -p:UseSharedCompilation=false`, porque en esta máquina el servidor de compilación compartido deja archivos tomados.
+**Dónde:** worktree `C:\JUAN RUIZ\Trabajos\integracion-turnero\turnero-backend`, rama `integracion-pentabot`. Para compilar se usa `dotnet build TurneroApp.sln -m:1 -nodeReuse:false -p:UseSharedCompilation=false` y después `dotnet test ... --no-build`. Los dos proyectos de prueba dependen de la API: compilados en paralelo, se pisan el mismo archivo y la compilación falla con "being used by another process".
 
 **Fechas:** el turnero guarda las horas como hora local del negocio, sin zona. La API de integración recibe y devuelve fechas sin zona, por ejemplo `2026-12-22T10:00:00`, que se interpretan en la hora del negocio. `zonaHoraria` en `/negocio` informa cuál es.
 
@@ -118,7 +118,13 @@ En `ClienteRepository` (sumar `using System.Text.RegularExpressions;`):
             .ToListAsync();
 ```
 
-Npgsql traduce `Regex.Replace` a `regexp_replace(..., 'g')`.
+**Corrección al ejecutar:** Npgsql 8 **no** traduce `Regex.Replace`, y la consulta falla en tiempo de ejecución. Quedó así:
+
+```csharp
+            .Where(c => c.SucursalId == sucursalId &&
+                        c.Telefono.Replace(" ", "").Replace("-", "").Replace("+", "").Replace("(", "")
+                            .Replace(")", "").Replace(".", "").Replace("/", "").EndsWith(ultimosDiez))
+```
 
 - [ ] **Step 5: Correr las pruebas y compilar**
 
@@ -922,3 +928,10 @@ Expected: compilación correcta.
 git add src/types/index.ts
 git commit -m "feat(integracion): origen de turno Chat"
 ```
+
+---
+
+## Resultado (19/12)
+
+- Las 5 tareas están hechas. Pasan las 214 pruebas unitarias (+6) y las 71 de integración (+13).
+- Ramas `integracion-pentabot` de TurneroBack y TurneroFront, subidas.
