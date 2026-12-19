@@ -762,7 +762,15 @@ git commit -m "feat(integracion): autenticación con X-Api-Key y GET /api/integr
 
 ---
 
+## Pantalla del turnero (hecha el 19/12, maqueta B: pasos guiados)
+
+Repo `TurneroAPP/frontend/turnero-ui`, worktree `C:\JUAN RUIZ\Trabajos\integracion-turnero\turnero-ui`, rama `integracion-pentabot`.
+
+- `src/api/integraciones.ts`: estado, generar y revocar.
+- `src/components/admin/IntegracionPentaBot.tsx`: los tres pasos; muestra la clave una vez; revisa cada 5 s si PentaBot ya la usó; "Desconectar" y "Generar otra clave" piden confirmación; sin ser dueño ni administrativo se ve el estado sin botones.
+- `src/pages/admin/Ajustes.tsx`: pestaña y sección "Integraciones".
+- Verificado con capturas en computadora y celular (API simulada desde el navegador) y `npm run build`.
+
 ## Después de este plan
 
-- **Pantalla del turnero** (Ajustes → Integraciones → PentaBot): primero las maquetas para elegir, en imágenes. Después su plan, en un worktree nuevo del frontend `TurneroAPP/frontend/turnero-ui`, rama `integracion-pentabot`.
 - **Paso 2:** las direcciones `/api/integracion/...` restantes (negocio, servicios, horarios, turnos).
